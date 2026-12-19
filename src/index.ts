@@ -120,21 +120,18 @@ window.addEventListener('error', async (event) => {
     await bugsplat.post(event.error, {
         description: `Snake game crash: ${event.error.message}`,
         // Additional metadata about the game state
-        additionalFormDataParams: [
+        attachments: [
             {
-                key: 'file0',
-                value: attributesFile,
                 filename: 'CrashContext.xml',
+                data: attributesFile,
             },
             {
-                key: 'file1',
-                value: consoleLogsFile,
                 filename: 'ConsoleLogs.txt',
+                data: consoleLogsFile,
             },
             ...(screenshot ? [{
-                key: 'file2',
-                value: screenshot,
                 filename: 'GameScreenshot.png',
+                data: screenshot,
             }] : [])
         ]
     });
@@ -173,11 +170,10 @@ window.onunhandledrejection = async (rejection) => {
     
     await bugsplat.post(rejection.reason, {
         description: 'Unhandled promise rejection',
-        additionalFormDataParams: [
+        attachments: [
             {
-                key: 'file0', 
-                value: consoleLogsFile,
                 filename: 'ConsoleLogs.txt',
+                data: consoleLogsFile,
             }
         ]
     });

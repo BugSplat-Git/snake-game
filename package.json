@@ -21,6 +21,6 @@
     "webpack-dev-server": "^5.2.1"
   },
   "dependencies": {
-    "bugsplat": "^8.0.1"
+    "bugsplat": "^9.3.4"
   }
 }
